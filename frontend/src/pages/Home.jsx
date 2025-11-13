@@ -169,8 +169,7 @@ export default function Home() {
                 <RadioGroup
                   label={
                     <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
-                      <span className="text-2xl">ï¿½</span>
-                      <span>Language</span>
+                      <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Language</span>
                     </span>
                   }
                   color="primary"
@@ -197,8 +196,7 @@ export default function Home() {
                 <RadioGroup
                   label={
                     <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
-                      <span className="text-2xl">ï¿½</span>
-                      <span>Category</span>
+                      <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg><span>Category</span>
                     </span>
                   }
                   color="primary"
@@ -243,8 +241,7 @@ export default function Home() {
                 <RadioGroup
                   label={
                     <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
-                      <span className="text-2xl">âœ“</span>
-                      <span>Trusted Sources</span>
+                      <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg><span>Trusted Sources</span>
                     </span>
                   }
                   color="primary"
@@ -398,4 +395,5 @@ export default function Home() {
     </div>
   );
 }
+
 
