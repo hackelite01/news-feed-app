@@ -1,30 +1,33 @@
 <h1 align="center">
     <a href="http://localhost:3000/" target="blank_">
-        <img height="120" alt="HTTPie" src="/frontend/src/assets/logo-transparent.png" />
+        <img height="120" alt="TrustNews" src="/frontend/src/assets/logo-transparent.png" />
     </a>
     <br>
-    Spotlight • Personalized News Feed App
+    TrustNews • Personalized Verified News Feed
 </h1>
-Welcome to Spotlight! This application aims to provide users with a personalized news experience tailored to their interests and preferences, with a user friendly UI.
+Welcome to TrustNews! This application provides users with a personalized news experience from verified and trusted sources worldwide, with a modern and professional user interface.
 
 ## Features
 
-- **Personalized News Feed**: Receive news articles based on your chosen topics and preferences.
-- **Customizable Preferences**: Tailor your news feed by selecting specific categories and topics that interest you.
-- **Save Preferences**: You can save your desired preferences and they'll be loaded when you login.
-- **User-Friendly Interface**: Enjoy a clean and intuitive user interface for seamless navigation and reading.
+- **Verified News Sources**: Access news from 6 premium sources including BBC, CNN, Reuters, Al Jazeera, NPR, and The Guardian
+- **Personalized News Feed**: Receive news articles based on your chosen topics and preferences
+- **Customizable Preferences**: Tailor your news feed by selecting specific categories, languages, and sources
+- **Save Preferences**: Your desired preferences are saved and loaded automatically when you login
+- **Modern UI**: Enjoy a clean, professional, and trust-inspiring interface with light colors
+- **RSS Feed Integration**: Free news sources using RSS feeds - no API keys required for most sources
 
 
 ## Prerequisites
 
 Before you begin, ensure that you have met the following requirements:
 
-- You have installed Node.js. If not, you can download it from [here](https://nodejs.org/).
+- You have installed Node.js. If not, you can download it from [here](https://nodejs.org/)
+- You have MongoDB installed and running locally on port 27017
 
 ## Installation
 
 1. Clone the repository using the following command:\
-```git clone https://github.com/metekaya/news-feed-app.git```
+```git clone https://github.com/hackelite01/news-feed-app.git```
 2. Navigate to the `frontend` folder and install the necessary dependencies:\
 ```cd frontend```\
 ```npm install```
@@ -33,28 +36,26 @@ Before you begin, ensure that you have met the following requirements:
 4. Open a new terminal or split the current one (`Ctrl+Shift+5` on VS Code) and navigate to the `server` folder and install the necessary dependencies:\
 ```cd ../server```\
 ```npm install```
-5. Copy the `config.example.json` file and rename it to `config.json` in the `server` folder:
+5. Make sure MongoDB is running on your local machine
 
-6. Open the `config.json` file and add your API credentials and necessary configurations. In this case your `secretKey`, `newsAPIKey` and `guardianAPIKey`
-   - You can get your NewsAPI key from [here](https://newsapi.org/register) by registering and creating a new api key.
-   - You can get your GuardianAPI key from [here](https://bonobo.capi.gutools.co.uk/register/developer) by registering and creating a new api key.
+6. Create an admin user by running the seed script:\
+```node seedAdmin.js```\
+This will create a user with username: `admin` and password: `admin`
+
 7. Run the `server` and the app is ready to operate:\
 ```npm run dev```
 
 ## Usage
 
-- After installing and running the application, you can navigate to the [http://localhost:3000/](http://localhost:3000/).
-- Sign up by clicking [Create an account](http://localhost:3000/signup) button on login page, and create an account.
-- Login to your account with your account information.
-- Customize your news feed preferences to get articles tailored to your interests.
-- You can save your applied filters with Save Preferences button.
-- You can search any article by their title, author, source and publication date.
+- After installing and running the application, you can navigate to [http://localhost:3000/](http://localhost:3000/)
+- Login with the admin account (username: `admin`, password: `admin`) or create a new account by clicking [Create Account](http://localhost:3000/signup)
+- Customize your news feed preferences to get articles tailored to your interests
+- You can save your applied filters with the Save Preferences button
+- You can search any article by their title, author, source, and publication date
+- Select from verified sources: BBC, CNN, Reuters, Al Jazeera, NPR, The Guardian, NewsAPI, and GuardianAPI
 - Enjoy reading the latest news in your personalized news feed!
 
-## Contact
-
-If you have any questions, suggestions, or feedback, please feel free to reach out to me at [metekaya55@gmail.com](mailto:metekaya55@gmail.com)
 
 ---
 
-Thank you for using the Spotlight! I hope you enjoy your personalized news experience.
+Thank you for using TrustNews! We hope you enjoy your personalized verified news experience.

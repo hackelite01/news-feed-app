@@ -1,11 +1,16 @@
-const Sequelize = require("sequelize");
+const mongoose = require("mongoose");
 
-const sequelize = new Sequelize("database", "user", "password", {
-  host: "localhost",
-  dialect: "sqlite",
-  logging: false,
-  // SQLite only
-  storage: "./database/database.sqlite",
-});
+// MongoDB connection string - connects to local MongoDB
+const MONGODB_URI = "mongodb://localhost:27017/news-feed-app";
 
-module.exports = sequelize;
+const connectDB = async () => {
+  try {
+    await mongoose.connect(MONGODB_URI);
+    console.log("MongoDB connected successfully");
+  } catch (error) {
+    console.error("MongoDB connection error:", error);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;

@@ -1,15 +1,32 @@
-const sequelize = require("../connections/database");
-const Sequelize = require("sequelize");
-const User = require("./user");
+const mongoose = require("mongoose");
 
-// Preferences model for user preferences. Could be extended, of course.
-const Preferences = sequelize.define("preferences", {
-  country: Sequelize.STRING,
-  category: Sequelize.STRING,
-  apiSource: Sequelize.STRING,
-});
-// Make OneToOne relation to user model because we want every user to have one Preference.
-User.hasOne(Preferences);
-Preferences.belongsTo(User);
+// Preferences schema for MongoDB
+const preferencesSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      unique: true, // One-to-one relationship with User
+    },
+    country: {
+      type: String,
+      default: "en",
+    },
+    category: {
+      type: String,
+      default: "general",
+    },
+    apiSource: {
+      type: String,
+      default: "all",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const Preferences = mongoose.model("Preferences", preferencesSchema);
 
 module.exports = Preferences;

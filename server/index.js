@@ -9,7 +9,7 @@ gelen isteklere izin vermek yerine belirli kaynaklara izin vermek daha mantÄ±klÄ
 */
 const cors = require("cors");
 
-const sequelize = require("./connections/database");
+const connectDB = require("./connections/database");
 const User = require("./models/user");
 const Preferences = require("./models/preferences");
 
@@ -23,8 +23,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
-User.sync();
-Preferences.sync();
+// Connect to MongoDB
+connectDB();
 
 app.get("/", (req, res) => {
   res.send("running flawlessly");

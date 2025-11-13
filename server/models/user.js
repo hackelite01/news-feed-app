@@ -1,17 +1,24 @@
-const sequelize = require("../connections/database");
-const Sequelize = require("sequelize");
+const mongoose = require("mongoose");
 
-// User model, I kept it simple because we don't need unnecessary information in our case
-const User = sequelize.define("users", {
-  username: {
-    type: Sequelize.STRING,
-    allowNull: false,
-    unique: true,
+// User schema for MongoDB
+const userSchema = new mongoose.Schema(
+  {
+    username: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
   },
-  password: {
-    type: Sequelize.STRING(64),
-    allowNull: false,
-  },
-});
+  {
+    timestamps: true, // Adds createdAt and updatedAt fields
+  }
+);
+
+const User = mongoose.model("User", userSchema);
 
 module.exports = User;

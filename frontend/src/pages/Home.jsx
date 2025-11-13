@@ -7,6 +7,7 @@ import { CiLogout } from "react-icons/ci";
 import {
   Button,
   Card,
+  CardBody,
   Divider,
   Image,
   Input,
@@ -112,139 +113,269 @@ export default function Home() {
   }, [searchQuery, filteredNews, itemsPerPage, currentPage]);
 
   return (
-    <div className="h-screen flex flex-col font-spartan">
-      <div className="flex-1 bg-blue-100/60 h-[120px]">
-        <div className="flex justify-between items-center px-2 py-3">
+    <div className="h-screen flex flex-col font-spartan bg-gradient-to-br from-blue-50 via-white to-slate-50">
+      {/* Professional Header */}
+      <div className="bg-white shadow-md border-b border-slate-200">
+        <div className="flex justify-between items-center px-6 py-4">
           <div className="basis-4/12 xl:basis-3/12 2xl:basis-2/12 flex justify-center">
-            <Image width={250} alt="app-logo" src={AppLogo} />
+            <div className="flex items-center gap-3">
+              <div className="bg-blue-500 p-2 rounded-lg shadow-md">
+                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"></path>
+                  <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"></path>
+                </svg>
+              </div>
+              <div className="text-slate-800">
+                <h1 className="text-2xl font-bold tracking-tight">TrustNews</h1>
+                <p className="text-xs text-blue-600">Reliable. Verified. Trusted.</p>
+              </div>
+            </div>
           </div>
-          <Button
-            color="default"
-            variant="bordered"
-            className="text-lg border-1 mr-4 hover:bg-gray-300 transition hover:duration-500"
-            startContent={<CiLogout size={22} />}
-            onClick={logOut}
-          >
-            Log out
-          </Button>
-        </div>
-      </div>
-      <div className="flex flex-col md:flex-row w-full h-full">
-        <div className="basis-4/12 xl:basis-3/12 2xl:basis-2/12 bg-slate-100 border-t-1 border-gray-200 px-2">
-          <p className="font-semibold md:text-2xl text-lg text-center pt-2 md:pt-5">
-            Applied Filters
-          </p>
-          <Divider className="my-4 bg-gray-300/60 mt-2 md:mt-4" />
-          <Card className="p-4 m-4">
-            <RadioGroup
-              label="Select your preferred language"
-              color="primary"
-              value={userPreferences.country}
-              name="country"
+          <div className="flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-slate-700">Trusted Source</span>
+            </div>
+            <Button
+              color="default"
+              variant="solid"
+              className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold shadow-md hover:shadow-lg transition-all duration-300 border border-slate-300"
+              startContent={<CiLogout size={20} />}
+              onClick={logOut}
             >
-              <Radio value="en" onChange={handleRadioChange}>
-                English
-              </Radio>
-              <Radio value="fr" onChange={handleRadioChange}>
-                French
-              </Radio>
-              <Radio value="tr" onChange={handleRadioChange}>
-                Turkish
-              </Radio>
-            </RadioGroup>
-          </Card>
-          <Card className="p-4 m-4">
-            <RadioGroup
-              label="Select your preferred category"
-              color="primary"
-              value={userPreferences.category}
-              name="category"
-              classNames={{ wrapper: "grid grid-cols-2" }}
-            >
-              <Radio value="science" onChange={handleRadioChange}>
-                Science
-              </Radio>
-              <Radio value="sports" onChange={handleRadioChange}>
-                Sports
-              </Radio>
-              <Radio
-                value="entertainment"
-                onChange={handleRadioChange}
-                classNames={{
-                  labelWrapper: "text-ellipsis overflow-hidden",
-                }}
-              >
-                Entertainment
-              </Radio>
-              <Radio value="technology" onChange={handleRadioChange}>
-                Technology
-              </Radio>
-              <Radio value="health" onChange={handleRadioChange}>
-                Health
-              </Radio>
-              <Radio value="general" onChange={handleRadioChange}>
-                General
-              </Radio>
-            </RadioGroup>
-          </Card>
-          <Card className="p-4 m-4">
-            <RadioGroup
-              label="Select your preferred news source"
-              color="primary"
-              value={userPreferences.apiSource}
-              name="apiSource"
-            >
-              <Radio value="NewsAPI" onChange={handleRadioChange}>
-                The NewsAPI
-              </Radio>
-              <Radio value="GuardianAPI" onChange={handleRadioChange}>
-                The Guardian
-              </Radio>
-              <Radio value="all" onChange={handleRadioChange}>
-                All sources
-              </Radio>
-            </RadioGroup>
-          </Card>
-          <div className="px-4 pb-3">
-            <Button fullWidth color="primary" onClick={handleSavePreferences}>
-              Save Preferences
+              Sign Out
             </Button>
           </div>
         </div>
-        <div className="flex-1 border-1 border-gray-200 pt-6 relative">
-          <div className="w-full px-5 md:w-[400px] lg:w-[700px] xl:w-[1000px] mb-5 md:absolute left-1/2 md:transform md:-translate-x-1/2 md:top-0 md:-translate-y-1/2">
-            <Input
-              type="text"
-              placeholder="Search anything"
-              labelPlacement="outside"
-              startContent={<HiOutlineMagnifyingGlass />}
-              size="lg"
-              value={searchQuery}
-              classNames={{ inputWrapper: "border-1 bg-gray-50" }}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+      </div>
+
+      <div className="flex flex-col md:flex-row w-full h-full overflow-hidden">
+        {/* Professional Sidebar */}
+        <div className="basis-4/12 xl:basis-3/12 2xl:basis-2/12 bg-white shadow-lg border-r border-slate-200 overflow-y-auto">
+          <div className="sticky top-0 bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 shadow-md z-10 border-b-2 border-blue-700">
+            <h2 className="font-bold text-xl mb-1 flex items-center gap-2">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clipRule="evenodd"></path>
+              </svg>
+              Filter Options
+            </h2>
+            <p className="text-sm text-blue-100">Customize your news experience</p>
           </div>
-          <div className="flex flex-col h-full justify-between py-3 px-6 overflow-auto">
+          
+          <div className="p-4 space-y-4">
+            {/* Language Filter */}
+            <Card className="shadow-md hover:shadow-lg transition-shadow duration-300 border border-slate-200 hover:border-blue-300 bg-white">
+              <CardBody className="p-5">
+                <RadioGroup
+                  label={
+                    <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
+                      <span className="text-2xl">�</span>
+                      <span>Language</span>
+                    </span>
+                  }
+                  color="primary"
+                  value={userPreferences.country}
+                  name="country"
+                  classNames={{ wrapper: "gap-3" }}
+                >
+                  <Radio value="en" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    English
+                  </Radio>
+                  <Radio value="fr" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    French
+                  </Radio>
+                  <Radio value="tr" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    Turkish
+                  </Radio>
+                </RadioGroup>
+              </CardBody>
+            </Card>
+
+            {/* Category Filter */}
+            <Card className="shadow-md hover:shadow-lg transition-shadow duration-300 border border-slate-200 hover:border-blue-300 bg-white">
+              <CardBody className="p-5">
+                <RadioGroup
+                  label={
+                    <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
+                      <span className="text-2xl">�</span>
+                      <span>Category</span>
+                    </span>
+                  }
+                  color="primary"
+                  value={userPreferences.category}
+                  name="category"
+                  classNames={{ wrapper: "grid grid-cols-2 gap-2" }}
+                >
+                  <Radio value="general" onChange={handleRadioChange} classNames={{ label: "text-slate-700 text-sm" }}>
+                    General
+                  </Radio>
+                  <Radio value="technology" onChange={handleRadioChange} classNames={{ label: "text-slate-700 text-sm" }}>
+                    Technology
+                  </Radio>
+                  <Radio value="business" onChange={handleRadioChange} classNames={{ label: "text-slate-700 text-sm" }}>
+                    Business
+                  </Radio>
+                  <Radio value="science" onChange={handleRadioChange} classNames={{ label: "text-slate-700 text-sm" }}>
+                    Science
+                  </Radio>
+                  <Radio value="sports" onChange={handleRadioChange} classNames={{ label: "text-slate-700 text-sm" }}>
+                    Sports
+                  </Radio>
+                  <Radio value="health" onChange={handleRadioChange} classNames={{ label: "text-slate-700 text-sm" }}>
+                    Health
+                  </Radio>
+                  <Radio
+                    value="entertainment"
+                    onChange={handleRadioChange}
+                    classNames={{
+                      label: "text-slate-700 text-sm text-ellipsis overflow-hidden",
+                    }}
+                  >
+                    Entertainment
+                  </Radio>
+                </RadioGroup>
+              </CardBody>
+            </Card>
+
+            {/* Trusted Sources Filter */}
+            <Card className="shadow-md hover:shadow-lg transition-shadow duration-300 border border-slate-200 hover:border-blue-300 bg-white">
+              <CardBody className="p-5">
+                <RadioGroup
+                  label={
+                    <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
+                      <span className="text-2xl">✓</span>
+                      <span>Trusted Sources</span>
+                    </span>
+                  }
+                  color="primary"
+                  value={userPreferences.apiSource}
+                  name="apiSource"
+                  classNames={{ wrapper: "max-h-[340px] overflow-y-auto pr-2" }}
+                >
+                  <Radio value="all" onChange={handleRadioChange} classNames={{ label: "font-bold text-slate-800" }}>
+                    All Verified Sources
+                  </Radio>
+                  <Divider className="my-3 bg-slate-200" />
+                  <p className="text-xs text-slate-500 font-bold mb-2 uppercase tracking-wide">Premium Sources (Free)</p>
+                  <Radio value="BBC" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-blue-600 font-medium">BBC</span>
+                      <span className="text-xs text-slate-500">• Global News</span>
+                    </span>
+                  </Radio>
+                  <Radio value="CNN" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-blue-600 font-medium">CNN</span>
+                      <span className="text-xs text-slate-500">• Breaking News</span>
+                    </span>
+                  </Radio>
+                  <Radio value="Reuters" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-blue-600 font-medium">Reuters</span>
+                      <span className="text-xs text-slate-500">• Business</span>
+                    </span>
+                  </Radio>
+                  <Radio value="AlJazeera" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-blue-600 font-medium">Al Jazeera</span>
+                      <span className="text-xs text-slate-500">• International</span>
+                    </span>
+                  </Radio>
+                  <Radio value="NPR" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-blue-600 font-medium">NPR</span>
+                      <span className="text-xs text-slate-500">• In-depth</span>
+                    </span>
+                  </Radio>
+                  <Radio value="TheGuardian" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-blue-600 font-medium">The Guardian</span>
+                      <span className="text-xs text-slate-500">• Analysis</span>
+                    </span>
+                  </Radio>
+                  <Divider className="my-3 bg-slate-200" />
+                  <p className="text-xs text-slate-500 font-bold mb-2 uppercase tracking-wide">API Sources</p>
+                  <Radio value="NewsAPI" onChange={handleRadioChange} classNames={{ label: "text-slate-600 text-sm" }}>
+                    NewsAPI (Key Required)
+                  </Radio>
+                  <Radio value="GuardianAPI" onChange={handleRadioChange} classNames={{ label: "text-slate-600 text-sm" }}>
+                    Guardian API (Key Required)
+                  </Radio>
+                </RadioGroup>
+              </CardBody>
+            </Card>
+
+            {/* Professional Save Button */}
+            <Button 
+              fullWidth 
+              size="lg"
+              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] border-b-2 border-blue-700"
+              onClick={handleSavePreferences}
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M7.707 10.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V6h5a2 2 0 012 2v7a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h5v5.586l-1.293-1.293zM9 4a1 1 0 012 0v2H9V4z"></path>
+              </svg>
+              <span>Save Preferences</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* Main Content Area */}
+        <div className="flex-1 relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-slate-50">
+          {/* Professional Search Bar */}
+          <div className="w-full px-5 md:w-[500px] lg:w-[700px] xl:w-[1000px] pt-8 pb-6 md:absolute left-1/2 md:transform md:-translate-x-1/2 md:top-0 z-10">
+            <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-1">
+              <Input
+                type="text"
+                placeholder="Search for trusted news articles..."
+                labelPlacement="outside"
+                startContent={
+                  <HiOutlineMagnifyingGlass className="text-blue-600" size={24} />
+                }
+                size="lg"
+                value={searchQuery}
+                classNames={{ 
+                  inputWrapper: "bg-slate-50 border-2 border-slate-200 focus-within:border-blue-600 transition-colors shadow-sm hover:border-blue-400",
+                  input: "text-base text-slate-700 placeholder:text-slate-400"
+                }}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+          </div>
+
+          {/* News Grid */}
+          <div className="flex flex-col h-full justify-between py-3 px-6 overflow-auto pt-24 md:pt-32">
             {isLoading ? (
               <div className="flex h-full justify-center items-center text-center">
-                <Spinner size="lg" color="primary" />
+                <div className="flex flex-col items-center gap-4 bg-white p-8 rounded-2xl shadow-xl">
+                  <Spinner size="lg" color="primary" />
+                  <p className="text-slate-700 font-semibold text-lg">Loading Trusted News...</p>
+                  <p className="text-slate-500 text-sm">Verifying sources</p>
+                </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 pb-6">
                 {currentNews.length ? (
                   currentNews.map((article, index) => {
-                    return <NewsCard article={article} index={index} />;
+                    return <NewsCard article={article} index={index} key={index} />;
                   })
                 ) : (
-                  <p>
-                    Couldn't find any news related to search query or applied
-                    filters.
-                  </p>
+                  <div className="col-span-full flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-lg">
+                    <div className="text-6xl mb-4 text-slate-300">
+                      <svg className="w-24 h-24" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd"></path>
+                      </svg>
+                    </div>
+                    <p className="text-xl text-slate-700 font-bold">No Articles Found</p>
+                    <p className="text-slate-500 mt-2">Try adjusting your filters or search query</p>
+                  </div>
                 )}
               </div>
             )}
-            <div className="flex flex-col justify-center items-center py-5">
-              {newsData.length ? (
+
+            {/* Professional Pagination */}
+            {!isLoading && newsData.length > 0 && (
+              <div className="flex flex-col justify-center items-center py-6 bg-white rounded-2xl mb-4 shadow-lg border-2 border-slate-100">
                 <Pagination
                   size="lg"
                   total={totalPages}
@@ -252,9 +383,15 @@ export default function Home() {
                     setCurrentPage(newPage);
                   }}
                   initialPage={currentPage}
+                  color="primary"
+                  showControls
+                  className="gap-2"
                 />
-              ) : null}
-            </div>
+                <p className="text-sm text-slate-600 mt-4 font-medium">
+                  Showing <span className="font-bold text-blue-600">{indexOfFirstItem + 1}-{Math.min(indexOfLastItem, filteredNews.length)}</span> of <span className="font-bold text-blue-600">{filteredNews.length}</span> verified articles
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -8,13 +8,16 @@ module.exports = {
     const authHeader = req.headers["authorization"];
     const token = authHeader && authHeader.split(" ")[1];
     // No token means not Authorized!!
-    if (token == null) return res.sendStatus(401);
+    if (token == null) {
+      console.log("No token provided");
+      return res.status(401).json({ error: "No token provided" });
+    }
 
     // If verified, proceed with the request..
     jwt.verify(token, Constants.secretKey, (err, user) => {
       if (err) {
-        console.log(err);
-        return res.sendStatus(403);
+        console.log("Token verification failed:", err.message);
+        return res.status(403).json({ error: "Invalid or expired token" });
       }
       req.user = user;
       next();
