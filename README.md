@@ -1,7 +1,5 @@
 <h1 align="center">
-    <a href="http://localhost:3000/" target="blank_">
-        <img height="120" alt="TrustNews" src="/frontend/src/assets/logo-transparent.png" />
-    </a>
+    
     <br>
     TrustNews • Personalized Verified News Feed
 </h1>
@@ -21,39 +19,138 @@ Welcome to TrustNews! This application provides users with a personalized news e
 
 Before you begin, ensure that you have met the following requirements:
 
-- You have installed Node.js. If not, you can download it from [here](https://nodejs.org/)
-- You have MongoDB installed and running locally on port 27017
+- **Node.js**: Download and install from [nodejs.org](https://nodejs.org/) (v14 or higher recommended)
+- **MongoDB**: Download and install from [mongodb.com](https://www.mongodb.com/try/download/community)
+  - MongoDB should be running on `localhost:27017` (default port)
 
 ## Installation
 
-1. Clone the repository using the following command:\
-```git clone https://github.com/hackelite01/news-feed-app.git```
-2. Navigate to the `frontend` folder and install the necessary dependencies:\
-```cd frontend```\
-```npm install```
-3. Run the `frontend`:\
-```npm run start```
-4. Open a new terminal or split the current one (`Ctrl+Shift+5` on VS Code) and navigate to the `server` folder and install the necessary dependencies:\
-```cd ../server```\
-```npm install```
-5. Make sure MongoDB is running on your local machine
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/hackelite01/news-feed-app.git
+cd news-feed-app
+```
 
-6. Create an admin user by running the seed script:\
-```node seedAdmin.js```\
-This will create a user with username: `admin` and password: `admin`
+### Step 2: Install Frontend Dependencies
+```bash
+cd frontend
+npm install
+```
 
-7. Run the `server` and the app is ready to operate:\
-```npm run dev```
+### Step 3: Install Server Dependencies
+```bash
+cd ../server
+npm install
+```
+
+### Step 4: Start MongoDB
+Make sure MongoDB is running on your local machine:
+
+**Windows:**
+```powershell
+# If MongoDB is installed as a service, it should start automatically
+# Otherwise, run:
+mongod
+```
+
+**Mac/Linux:**
+```bash
+# Start MongoDB service
+brew services start mongodb-community  # Mac with Homebrew
+# OR
+sudo systemctl start mongod  # Linux
+# OR
+mongod  # Run directly
+```
+
+### Step 5: Create Admin User
+From the `server` folder, run the seed script:
+```bash
+node seedAdmin.js
+```
+This creates an admin account with:
+- **Username**: `admin`
+- **Password**: `admin`
+
+### Step 6: Start the Application
+
+**Terminal 1 - Start Backend Server:**
+```bash
+cd server
+npm run dev
+```
+The server will run on `http://localhost:5000`
+
+**Terminal 2 - Start Frontend:**
+```bash
+cd frontend
+npm start
+```
+The frontend will run on `http://localhost:3000`
 
 ## Usage
 
-- After installing and running the application, you can navigate to [http://localhost:3000/](http://localhost:3000/)
-- Login with the admin account (username: `admin`, password: `admin`) or create a new account by clicking [Create Account](http://localhost:3000/signup)
-- Customize your news feed preferences to get articles tailored to your interests
-- You can save your applied filters with the Save Preferences button
-- You can search any article by their title, author, source, and publication date
-- Select from verified sources: BBC, CNN, Reuters, Al Jazeera, NPR, The Guardian, NewsAPI, and GuardianAPI
-- Enjoy reading the latest news in your personalized news feed!
+1. Open your browser and navigate to [http://localhost:3000/](http://localhost:3000/)
+2. **Login** with the admin account:
+   - Username: `admin`
+   - Password: `admin`
+   
+   Or **Create a new account** by clicking the [Create Account](http://localhost:3000/signup) link
+
+3. **Customize your news feed**:
+   - Select your preferred language (English, French, Turkish)
+   - Choose news categories (general, technology, business, etc.)
+   - Pick trusted sources (BBC, CNN, Reuters, Al Jazeera, NPR, The Guardian, or All)
+
+4. **Save your preferences** using the "Save Preferences" button - they'll be loaded automatically on your next login
+
+5. **Search articles** by title, author, source, or publication date using the search bar
+
+6. **Read trusted articles** by clicking on any news card
+
+## Available News Sources
+
+- **BBC** - Global news coverage
+- **CNN** - Breaking news and analysis
+- **Reuters** - International news agency
+- **Al Jazeera** - Middle East and international news
+- **NPR** - National Public Radio news
+- **The Guardian** - UK and world news
+- **NewsAPI** - Aggregated news (requires API key)
+- **GuardianAPI** - The Guardian API (requires API key)
+
+## Troubleshooting
+
+### MongoDB Connection Issues
+If you see "Error connecting to MongoDB":
+```bash
+# Check if MongoDB is running
+mongosh  # or mongo
+
+# If not running, start it:
+mongod
+```
+
+### Port Already in Use
+If port 3000 or 5000 is already in use:
+```bash
+# Find and kill the process using the port
+# Windows:
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+
+# Mac/Linux:
+lsof -ti:3000 | xargs kill -9
+```
+
+### Dependencies Issues
+If you encounter dependency errors:
+```bash
+# Clear npm cache and reinstall
+rm -rf node_modules package-lock.json
+npm cache clean --force
+npm install
+```
 
 
 ---

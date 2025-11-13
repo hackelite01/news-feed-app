@@ -20,12 +20,16 @@ export default function NewsCard({ article, index }) {
       className="group hover:shadow-xl transition-all duration-300 border border-slate-200 hover:border-blue-400 bg-white overflow-hidden hover:-translate-y-1"
     >
       {/* Image Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 h-48">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 h-56 w-full">
         <Image
           alt="news-image"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           src={article.urlToImage || "newspaper.png"}
           fallbackSrc="newspaper.png"
+          removeWrapper
+          classNames={{
+            img: "w-full h-full object-cover"
+          }}
         />
         {/* Verified Badge */}
         <div className="absolute top-3 left-3">
