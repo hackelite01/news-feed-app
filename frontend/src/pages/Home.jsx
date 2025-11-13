@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 import { HiOutlineMagnifyingGlass } from "react-icons/hi2";
@@ -169,7 +169,7 @@ export default function Home() {
                 <RadioGroup
                   label={
                     <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
-                      <span className="text-2xl">�</span>
+                      <span className="text-2xl">ï¿½</span>
                       <span>Language</span>
                     </span>
                   }
@@ -197,7 +197,7 @@ export default function Home() {
                 <RadioGroup
                   label={
                     <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
-                      <span className="text-2xl">�</span>
+                      <span className="text-2xl">ï¿½</span>
                       <span>Category</span>
                     </span>
                   }
@@ -243,7 +243,7 @@ export default function Home() {
                 <RadioGroup
                   label={
                     <span className="text-base font-bold text-slate-800 flex items-center gap-2 mb-2">
-                      <span className="text-2xl">✓</span>
+                      <span className="text-2xl">âœ“</span>
                       <span>Trusted Sources</span>
                     </span>
                   }
@@ -260,37 +260,37 @@ export default function Home() {
                   <Radio value="BBC" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
                     <span className="flex items-center gap-1.5">
                       <span className="text-blue-600 font-medium">BBC</span>
-                      <span className="text-xs text-slate-500">• Global News</span>
+                      <span className="text-xs text-slate-500">â€¢ Global News</span>
                     </span>
                   </Radio>
                   <Radio value="CNN" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
                     <span className="flex items-center gap-1.5">
                       <span className="text-blue-600 font-medium">CNN</span>
-                      <span className="text-xs text-slate-500">• Breaking News</span>
+                      <span className="text-xs text-slate-500">â€¢ Breaking News</span>
                     </span>
                   </Radio>
                   <Radio value="Reuters" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
                     <span className="flex items-center gap-1.5">
                       <span className="text-blue-600 font-medium">Reuters</span>
-                      <span className="text-xs text-slate-500">• Business</span>
+                      <span className="text-xs text-slate-500">â€¢ Business</span>
                     </span>
                   </Radio>
                   <Radio value="AlJazeera" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
                     <span className="flex items-center gap-1.5">
                       <span className="text-blue-600 font-medium">Al Jazeera</span>
-                      <span className="text-xs text-slate-500">• International</span>
+                      <span className="text-xs text-slate-500">â€¢ International</span>
                     </span>
                   </Radio>
                   <Radio value="NPR" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
                     <span className="flex items-center gap-1.5">
                       <span className="text-blue-600 font-medium">NPR</span>
-                      <span className="text-xs text-slate-500">• In-depth</span>
+                      <span className="text-xs text-slate-500">â€¢ In-depth</span>
                     </span>
                   </Radio>
                   <Radio value="TheGuardian" onChange={handleRadioChange} classNames={{ label: "text-slate-700" }}>
                     <span className="flex items-center gap-1.5">
                       <span className="text-blue-600 font-medium">The Guardian</span>
-                      <span className="text-xs text-slate-500">• Analysis</span>
+                      <span className="text-xs text-slate-500">â€¢ Analysis</span>
                     </span>
                   </Radio>
                   <Divider className="my-3 bg-slate-200" />
@@ -398,3 +398,4 @@ export default function Home() {
     </div>
   );
 }
+

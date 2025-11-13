@@ -33,9 +33,13 @@ const RSS_FEEDS = {
     sports: "http://rss.cnn.com/rss/si_topstories.rss",
   },
   Reuters: {
-    general: "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best",
-    technology: "https://www.reutersagency.com/feed/?best-topics=tech&post_type=best",
-    business: "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best",
+    general: "https://news.google.com/rss/search?q=site:reuters.com&hl=en-US&gl=US&ceid=US:en",
+    technology: "https://news.google.com/rss/search?q=site:reuters.com+technology&hl=en-US&gl=US&ceid=US:en",
+    business: "https://news.google.com/rss/search?q=site:reuters.com+business&hl=en-US&gl=US&ceid=US:en",
+    science: "https://news.google.com/rss/search?q=site:reuters.com+science&hl=en-US&gl=US&ceid=US:en",
+    health: "https://news.google.com/rss/search?q=site:reuters.com+health&hl=en-US&gl=US&ceid=US:en",
+    sports: "https://news.google.com/rss/search?q=site:reuters.com+sports&hl=en-US&gl=US&ceid=US:en",
+    entertainment: "https://news.google.com/rss/search?q=site:reuters.com+entertainment&hl=en-US&gl=US&ceid=US:en",
   },
   AlJazeera: {
     general: "https://www.aljazeera.com/xml/rss/all.xml",
@@ -61,7 +65,9 @@ const RSS_FEEDS = {
 // Function to parse RSS feed and return unified format
 const parseRSSFeed = async function (feedUrl, sourceName) {
   try {
+    console.log(`Fetching RSS feed from ${sourceName}: ${feedUrl}`);
     const feed = await parser.parseURL(feedUrl);
+    console.log(`Successfully fetched ${feed.items.length} items from ${sourceName}`);
     
     return feed.items.slice(0, 40).map((item) => {
       // Try to extract image from multiple possible locations in RSS feed
@@ -112,7 +118,8 @@ const parseRSSFeed = async function (feedUrl, sourceName) {
       };
     });
   } catch (error) {
-    console.log(`Error fetching RSS from ${sourceName}:`, error.message);
+    console.error(`Error fetching RSS from ${sourceName}:`, error.message);
+    console.error(`Feed URL: ${feedUrl}`);
     return [];
   }
 };
